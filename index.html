@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LE910Q1-WW Podcast</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--p:#003366;--a:#00b2e2;--bg:#f4f8fb}
+body{margin:0;font-family:system-ui;background:var(--bg);color:var(--p)}
+header{background:linear-gradient(135deg,var(--p),var(--a));color:#fff;padding:2rem;text-align:center}
+h1{margin:0}
+audio{width:100%;max-width:600px;margin:2rem auto;display:block}
+section{max-width:600px;margin:2rem auto;padding:0 1rem}
+.card{background:#fff;border-radius:8px;padding:1rem;margin:1rem 0;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+#shareUrl{width:100%;padding:.5rem;border:1px solid #ccc;border-radius:4px;margin:.5rem 0}
+button{background:var(--a);color:#fff;border:none;padding:.6rem 1rem;border-radius:4px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎙️ LE910Q1-WW Awareness Podcast</h1>
+  <p>Press play, then copy the share link below</p>
+</header>
+
+<!-- 1️⃣ Audio player (auto-loads podcast.mp3) -->
+<audio controls id="player">
+  <source src="podcast.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- 2️⃣ Share section -->
+<section>
+  <h2>🔗 Ready-to-share link</h2>
+  <input id="shareUrl" readonly>
+  <button onclick="copyLink()">Copy Link</button>
+</section>
+
+<!-- 3️⃣ Quick facts -->
+<section>
+  <div class="card">📡 LTE Cat 1bis: 10 Mbps ↓ / 5 Mbps ↑</div>
+  <div class="card">🌍 One SKU covers global bands</div>
+  <div class="card">💰 Single antenna → lower BOM cost</div>
+</section>
+
+<script>
+// Build shareable link
+const base = location.href.split('?')[0];
+const share = `${base}?audio=podcast.mp3`;
+document.getElementById('shareUrl').value = share;
+
+// Copy to clipboard
+function copyLink(){
+  document.getElementById('shareUrl').select();
+  document.execCommand('copy');
+  alert('Link copied to clipboard!');
+}
+</script>
+</body>
+</html>
